@@ -1,0 +1,72 @@
+{
+  "settings": {
+    "protect_score_tag": true,
+    "apply_to_bots": false,
+    "badge_separator": " "
+  },
+  "prefixes": {
+    "dead": "{grey}*ÖLÜ* ",
+    "team_t": "{gold}(T) ",
+    "team_ct": "{lightblue}(CT) ",
+    "team_spec": "{grey}(İzleyici) ",
+    "team_none": ""
+  },
+  "team_names": {
+    "t": "T",
+    "ct": "CT",
+    "spec": "SPEC",
+    "none": ""
+  },
+  "formats": {
+    "all_chat": " {dead}{tag}{name_color}{name}{default}: {chat_color}{message}",
+    "team_chat": " {dead}{team_prefix}{tag}{name_color}{name}{default}: {chat_color}{message}"
+  },
+  "default": {
+    "score_tag": "",
+    "chat_tag": "{grey}[#{userid}] ",
+    "name_color": "{team}",
+    "chat_color": "{default}"
+  },
+  "permissions": [
+    {
+      "permission": "admin.root",
+      "append": false,
+      "score_tag": "KURUCU",
+      "chat_tag": "{red}[KURUCU] {grey}[#{userid}] ",
+      "name_color": "{lightred}",
+      "chat_color": "{lime}"
+    },
+    {
+      "permission": "admin.generic",
+      "append": false,
+      "score_tag": "ADMIN",
+      "chat_tag": "{green}[ADMIN] {grey}[#{userid}] ",
+      "name_color": "{lightgreen}",
+      "chat_color": "{default}"
+    },
+    {
+      "permission": "vip.tag",
+      "append": true,
+      "score_tag": "VIP",
+      "chat_tag": "{gold}[VIP]",
+      "name_color": "{gold}",
+      "chat_color": "{default}"
+    },
+    {
+      "permission": "booster.tag",
+      "append": true,
+      "score_tag": "",
+      "chat_tag": "{magenta}[BOOSTER]",
+      "name_color": "",
+      "chat_color": ""
+    }
+  ],
+  "steamids": {
+    "76561198000000000": {
+      "score_tag": "SAHİP",
+      "chat_tag": "{purple}[SAHİP] {grey}[#{userid}] ",
+      "name_color": "{gold}",
+      "chat_color": "{yellow}"
+    }
+  }
+}
