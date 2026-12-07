@@ -1,3 +1,0 @@
-[submodule "vendor/source2mod-sdk"]
-	path = vendor/source2mod-sdk
-	url = https://github.com/Source2Mod/source2mod-sdk.git
