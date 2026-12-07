@@ -32,7 +32,9 @@ jobs:
             public/scripting
 
       - name: Configure with CMake
-        run: cmake -B build -DSOURCE2MOD_SDK="${{ github.workspace }}/_deps/source2mod-sdk"
+        env:
+          SOURCE2MOD_SDK: ${{ github.workspace }}/_deps/source2mod-sdk
+        run: cmake -B build
 
       - name: Build plugin
         run: cmake --build build
