@@ -1,0 +1,67 @@
+name: Build and Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout Source2Mod SDK (scripting)
+        uses: actions/checkout@v4
+        with:
+          repository: Source2Mod/source2mod-sdk
+          path: _deps/source2mod-sdk
+          sparse-checkout: |
+            SdkScripting.cmake
+            public/scripting
+
+      - name: Configure with CMake
+        run: cmake -B build -DSOURCE2MOD_SDK="${{ github.workspace }}/_deps/source2mod-sdk"
+
+      - name: Build plugin
+        run: cmake --build build
+
+      - name: Package release archive
+        run: |
+          mkdir -p dist/addons/source2mod/plugins
+          mkdir -p dist/addons/source2mod/configs/s2m_tags
+          mkdir -p dist/addons/source2mod/scripting/include
+          cp build/s2m_tags.smx dist/addons/source2mod/plugins/
+          cp configs/tags.json dist/addons/source2mod/configs/s2m_tags/
+          cp scripting/s2m_tags.sp dist/addons/source2mod/scripting/
+          cp scripting/include/s2m_tags.inc dist/addons/source2mod/scripting/include/
+          cp README.md README.tr.md dist/
+          (cd dist && zip -r ../s2m_tags.zip .)
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: s2m_tags
+          path: |
+            build/s2m_tags.smx
+            s2m_tags.zip
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/s2m_tags.smx
+            s2m_tags.zip
+          generate_release_notes: true
